@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CarePoint Hospital - view doctors, explore services and book appointments online." />
+  <title>Lumora Hospital | Book an Appointment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#home" class="logo"><span class="logo-icon">✚</span> CarePoint</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="navMenu" class="nav-menu">
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#booking">Book</a>
+        <a href="#appointments">My Appointments</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Your health, <span>our priority.</span></h1>
+          <p>Find the right specialist, explore our services and book your appointment in under a minute.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Book Appointment</a>
+            <a href="#doctors" class="btn btn-outline">Meet Our Doctors</a>
+          </div>
+        </div>
+        <ul class="stats">
+          <li><strong>25+</strong><span>Specialists</span></li>
+          <li><strong>24/7</strong><span>Emergency</span></li>
+          <li><strong>15k+</strong><span>Patients/year</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub">Comprehensive care across departments. Select a service to find matching doctors.</p>
+        <div class="grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Our Doctors</h2>
+        <p class="section-sub">Search by name or filter by specialty.</p>
+        <div class="filters">
+          <input type="search" id="doctorSearch" placeholder="Search doctor name…" aria-label="Search doctors" />
+          <select id="specialtyFilter" aria-label="Filter by specialty"></select>
+          <button class="btn btn-outline small" id="clearFilters" type="button">Reset</button>
+        </div>
+        <div class="grid" id="doctorsGrid"></div>
+        <p class="empty hidden" id="doctorsEmpty">No doctors match your search.</p>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">Book an Appointment</h2>
+        <p class="section-sub">Fill in your details and choose a time slot.</p>
+
+        <form id="bookingForm" class="form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+              <small class="error" id="nameError"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" required />
+              <small class="error" id="phoneError"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            <small class="error" id="emailError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="doctorSelect">Doctor</label>
+              <select id="doctorSelect" name="doctor" required></select>
+              <small class="error" id="doctorError"></small>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+              <small class="hint" id="dateHint"></small>
+              <small class="error" id="dateError"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Available time slots</label>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Time slots">
+              <p class="hint">Select a doctor and date to see available slots.</p>
+            </div>
+            <small class="error" id="timeError"></small>
+          </div>
+
+          <div class="field">
+            <label for="reason">Reason for visit (optional)</label>
+            <textarea id="reason" name="reason" rows="3" maxlength="250" placeholder="Briefly describe your symptoms or reason"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary full">Confirm Appointment</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MY APPOINTMENTS -->
+    <section id="appointments" class="section alt">
+      <div class="container narrow">
+        <h2 class="section-title">My Appointments</h2>
+        <p class="section-sub">Saved on this device. You can cancel anytime.</p>
+        <div id="appointmentList" class="appt-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>CarePoint Hospital</h3>
+        <p>123 Health Avenue, Medical City</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Phone: +1 555 010 0100</p>
+        <p>Emergency: 911 (24/7)</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Mon – Sat: 9:00 AM – 5:00 PM</p>
+        <p>Sunday: Emergency only</p>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> CarePoint Hospital. Demo project.</p>
+  </footer>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="check">✓</div>
+      <h3 id="modalTitle">Appointment Confirmed</h3>
+      <div id="modalBody"></div>
+      <button class="btn btn-primary" id="modalClose" type="button">Done</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
